@@ -1,0 +1,44 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="520"
+    ResizeMode="NoResize"
+    Title="Додавання автокрісла в асортимент"
+    Width="440"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab4_13.AddCarSeat"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="styles.xaml" />
+    </Window.Resources>
+    <Border Margin="20" Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleStyle}" Text="Нове автокрісло" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Модель" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Тип" />
+            <ComboBox
+                IsEnabled="{Binding IsIdle}"
+                ItemsSource="{Binding TypeOptions}"
+                SelectedItem="{Binding Type}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Ціна, грн" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Максимальна вага, кг" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding MaxWeight, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Кількість на складі" />
+            <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Stock, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <Button Click="CloseClick" Content="Скасувати" IsCancel="True" IsEnabled="{Binding IsIdle}" Style="{StaticResource SecondaryButton}" />
+                <Button Click="AddClick" Content="Додати" IsDefault="True" IsEnabled="{Binding IsIdle}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

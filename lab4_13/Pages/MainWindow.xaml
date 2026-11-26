@@ -1,0 +1,68 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="640"
+    MinHeight="460"
+    MinWidth="700"
+    Title="Інтернет-магазин торгівлі автокріслами — каталог"
+    Width="920"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab4_13.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+
+    <DockPanel Margin="20">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Click="CartClick" Content="Корзина" IsEnabled="{Binding IsIdle}" />
+                <Button Click="CompareClick" Content="Порівняти" IsEnabled="{Binding IsIdle}" />
+                <Button Click="AddCarSeatClick" Content="Додати автокрісло" IsEnabled="{Binding IsIdle}" />
+                <Button Click="LogoutClick" Content="Вийти" IsEnabled="{Binding IsIdle}" Style="{StaticResource SecondaryButton}" />
+            </StackPanel>
+            <TextBlock x:Name="HelloText" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <Border DockPanel.Dock="Top" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox
+                        Grid.Column="0"
+                        IsEnabled="{Binding IsIdle}"
+                        Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
+                        ToolTip="Пошук за моделлю"
+                        x:Name="QueryTextBox" />
+                    <Button
+                        Click="SearchClick"
+                        Content="Знайти"
+                        Grid.Column="1"
+                        Height="34"
+                        IsEnabled="{Binding IsIdle}"
+                        Margin="8,2,0,10" />
+                </Grid>
+                <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+                <TextBlock Style="{StaticResource MutedStyle}" Text="Двічі клацніть на рядок, щоб переглянути й оновити автокрісло." />
+            </StackPanel>
+        </Border>
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <ProgressBar IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+            <TextBlock Margin="0,6,0,0" Style="{StaticResource MutedStyle}" Text="{Binding StatusText}" />
+        </StackPanel>
+
+        <DataGrid ItemsSource="{Binding CarSeats}" MouseDoubleClick="Grid_MouseDoubleClick" x:Name="Grid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Model}" Header="Модель" Width="2*" />
+                <DataGridTextColumn Binding="{Binding Type}" Header="Тип" Width="1.3*" />
+                <DataGridTextColumn Binding="{Binding Price, StringFormat='{}{0:0} грн'}" Header="Ціна" Width="*" />
+                <DataGridTextColumn Binding="{Binding MaxWeight, StringFormat='до {0} кг'}" Header="Макс. вага" Width="*" />
+                <DataGridTextColumn Binding="{Binding Stock}" Header="На складі" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

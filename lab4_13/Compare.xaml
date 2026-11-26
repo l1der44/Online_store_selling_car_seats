@@ -1,0 +1,60 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="560"
+    ResizeMode="NoResize"
+    Title="Порівняння двох автокрісел"
+    Width="520"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab4_13.Compare"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="styles.xaml" />
+    </Window.Resources>
+    <Border Margin="20" Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleStyle}" Text="Порівняння автокрісел" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Перше автокрісло" />
+            <ComboBox
+                DisplayMemberPath="Model"
+                IsEnabled="{Binding IsIdle}"
+                ItemsSource="{Binding CarSeats}"
+                SelectedItem="{Binding First}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Друге автокрісло" />
+            <ComboBox
+                DisplayMemberPath="Model"
+                IsEnabled="{Binding IsIdle}"
+                ItemsSource="{Binding CarSeats}"
+                SelectedItem="{Binding Second}" />
+
+            <TextBlock Style="{StaticResource LabelStyle}" Text="Режим порівняння" />
+            <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                <RadioButton Checked="DifferencesChecked" Content="Лише відмінності" IsChecked="True" IsEnabled="{Binding IsIdle}" Margin="0,0,16,0" />
+                <RadioButton Checked="FullChecked" Content="Повні дані" IsEnabled="{Binding IsIdle}" />
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+            <Button Click="CompareClick" Content="Порівняти" IsEnabled="{Binding IsIdle}" />
+
+            <TextBlock Style="{StaticResource ValueStyle}" Margin="0,10,0,0" Text="{Binding ResultText}" />
+
+            <ItemsControl ItemsSource="{Binding Differences}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Style="{StaticResource ValueStyle}">
+                            <Run FontWeight="SemiBold" Text="{Binding Field, Mode=OneWay}" />
+                            <Run Text=": " />
+                            <Run Text="{Binding First, Mode=OneWay}" />
+                            <Run Text=" ↔ " />
+                            <Run Text="{Binding Second, Mode=OneWay}" />
+                        </TextBlock>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button Click="CloseClick" Content="Закрити" HorizontalAlignment="Center" Margin="0,14,0,0" Style="{StaticResource SecondaryButton}" />
+        </StackPanel>
+    </Border>
+</Window>
